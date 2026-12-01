@@ -1,5 +1,7 @@
-[![Home Assistant Marketplace](https://img.shields.io/badge/Marketplace-Chefkoch-41BDF5.svg?style=for-the-badge&logo=home-assistant)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=FaserF&repository=ha-chefkoch&category=integration)
+<!-- ha-marketplace:exclude-start -->
+[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/Marketplace-Chefkoch-41BDF5.svg?style=for-the-badge&logo=home-assistant)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=FaserF&repository=ha-chefkoch&category=integration)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-chefkoch/latest/chefkoch_ha.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-chefkoch/releases)
+<!-- ha-marketplace:exclude-end -->
 
 # Chefkoch Home Assistant Integration 👨‍🍳
 
@@ -34,20 +36,21 @@ The **Chefkoch** integration brings recipes from Germany's largest cooking platf
 - **Meal Plan**: Generate a multi-day recipe plan via the `chefkoch_ha.generate_meal_plan` service; results are fired as a `chefkoch_meal_plan_generated` event.
 - **No Flicker**: Sensors maintain their state during background updates or when adding new sensors.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation 🛠️
 
-### 1. Using Home Assistant Marketplace (Recommended)
+### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
 
-This integration is available in the **Home Assistant Marketplace** (Home Assistant 2026.11+ / HACS):
+This integration is available in the **Home Assistant Marketplace (fka HACS)** (Home Assistant 2026.11+ / Home Assistant Marketplace (fka HACS)):
 
-1. Open Home Assistant and navigate to **Marketplace** (or **HACS** on older releases).
+1. Open Home Assistant and navigate to **Marketplace** (or **Home Assistant Marketplace (fka HACS)** on older releases).
 2. Search for "**Chefkoch**".
 3. Click **Install** / **Download**.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=FaserF&repository=ha-chefkoch&category=integration)
 
 > [!TIP]
-> Home Assistant Marketplace automatically tracks and installs updates for the component.
+> Home Assistant Marketplace (fka HACS) automatically tracks and installs updates for the component.
 
 ### 2. Manual Installation
 
@@ -57,6 +60,7 @@ This integration is available in the **Home Assistant Marketplace** (Home Assist
 
 > [!WARNING]
 > Downloading directly from `main` branch without a release zip is not recommended.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration ⚙️
 

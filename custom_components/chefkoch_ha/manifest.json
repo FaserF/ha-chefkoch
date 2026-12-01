@@ -1,6 +1,10 @@
 {
   "domain": "chefkoch_ha",
   "name": "Chefkoch",
+  "categories": [
+    "appliances_cleaning.cooking",
+    "productivity_information"
+  ],
   "codeowners": [
     "@FaserF"
   ],

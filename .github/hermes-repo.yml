@@ -1,5 +1,11 @@
 # Hermes Fleet Configuration
 type: ha-integration
+
+ha_integration:
+  domain: chefkoch_ha
+  categories:
+    - appliances_cleaning.cooking
+    - productivity_information
 profile: full
 openhands:
   enabled: true
