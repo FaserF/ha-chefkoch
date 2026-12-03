@@ -65,13 +65,13 @@ class ChefkochSensor(CoordinatorEntity, SensorEntity):
     @property
     def native_value(self):
         """Return the state of the sensor."""
-        data = self.coordinator.data.get(self.sensor_id, {})
+        data = (self.coordinator.data or {}).get(self.sensor_id, {})
         return data.get("title", "unknown")
 
     @property
     def extra_state_attributes(self):
         """Return the state attributes."""
-        data = self.coordinator.data.get(self.sensor_id, {})
+        data = (self.coordinator.data or {}).get(self.sensor_id, {})
 
         attributes = {
             key: value

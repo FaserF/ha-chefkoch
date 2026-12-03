@@ -198,10 +198,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if cached_data:
         coordinator.data = cached_data
 
-    await coordinator.async_config_entry_first_refresh()
-
     hass.data[DOMAIN][entry.entry_id] = {"coordinator": coordinator}
-    hass.data[DOMAIN][f"cache_{entry.entry_id}"] = coordinator.data
 
     async def handle_refresh_recipe(call):
         """Handle the service call to refresh recipes."""
@@ -402,6 +399,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(entry.add_update_listener(options_update_listener))
     await hass.config_entries.async_forward_entry_setups(entry, ["sensor"])
+
+    entry.async_create_background_task(
+        hass,
+        coordinator.async_refresh(),
+        f"{DOMAIN}_first_refresh_{entry.entry_id}",
+    )
 
     return True
 
