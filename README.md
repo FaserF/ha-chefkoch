@@ -23,6 +23,7 @@ The **Chefkoch** integration brings recipes from Germany's largest cooking platf
 </div>
 
 ---
+
 ## Features ✨
 
 - **Official REST API v2**: Fast, stable, and clean API queries without webscraping or brittle RSS feeds.
@@ -73,6 +74,7 @@ This integration is available in the **Home Assistant Marketplace (fka HACS)** (
 ### Accessing the data
 
 By default, the following sensors are created:
+
 - `sensor.chefkoch_daily_recipe`: Daily recipe recommendation from Chefkoch
 - `sensor.chefkoch_weather_recipe`: Weather- and season-adaptive recipe (hot weather light/salads, cold weather stews/soul food, holiday specials)
 - `sensor.chefkoch_random_recipe`: Random recipe
@@ -81,7 +83,9 @@ By default, the following sensors are created:
 - `sensor.chefkoch_random_baking_recipe`: Random baking recipe
 
 ### Weather & Seasonal Customization
+
 You can tune the weather-adaptive sensor via **Settings > Devices & Services > Chefkoch > Configure > Configure Weather & Seasonal Sensor**:
+
 - **Seasonal Mode**: Automatic outdoor temperature & seasonal sync (`auto`), seasonal forced modes (`spring`, `summer`, `autumn`, `winter`), or holiday specials (`halloween`, `christmas`, `easter`).
 - **Holiday Specials**: Toggle automatic holiday-themed recipes during special weeks (e.g., Halloween treats & pumpkin dishes; Christmas cookies & roasts).
 - **Weather Entity**: Choose an outdoor weather entity (e.g., `weather.home`) to track local temperature and outdoor conditions.
@@ -140,9 +144,11 @@ target:
 ## Services 🛠️
 
 ### `chefkoch_ha.refresh_recipe`
+
 Forces an immediate refresh of all recipes.
 
 ### `chefkoch_ha.add_to_shopping_list`
+
 Adds all ingredients from a specific Chefkoch sensor to the Home Assistant shopping list.
 
 | Field | Description |
@@ -151,6 +157,7 @@ Adds all ingredients from a specific Chefkoch sensor to the Home Assistant shopp
 | `servings` | (Optional) Target number of servings to dynamically scale ingredient quantities (e.g., `2`). |
 
 ### `chefkoch_ha.generate_meal_plan`
+
 Generates a multi-day meal plan with recipe suggestions. Fires a `chefkoch_meal_plan_generated` event on the Home Assistant event bus with the results.
 
 | Field | Description |
@@ -159,6 +166,7 @@ Generates a multi-day meal plan with recipe suggestions. Fires a `chefkoch_meal_
 | `query` | (Optional) Search query or diet keyword (e.g., `Vegetarisch`, `Pasta`, `Schnell`). |
 
 **Event payload** (`chefkoch_meal_plan_generated`):
+
 ```json
 {
   "meal_plan": [
@@ -171,7 +179,9 @@ Generates a multi-day meal plan with recipe suggestions. Fires a `chefkoch_meal_
 ```
 
 ### `chefkoch_ha.get_recommendations`
+
 Fetches 3 distinct curated recipes directly via API without needing an integration reload or refreshing sensor states. Returns response data directly via `response_variable`:
+
 - `recipe_1`: Weather/seasonal dish (e.g. salads/wraps in summer, stews/soups in winter, holiday specials)
 - `recipe_2`: Vegetarian or vegan dish
 - `recipe_3`: Alternative weather/seasonal dish (guaranteed distinct from #1)
@@ -187,6 +197,7 @@ response_variable: food_recs
 ```
 
 ### `chefkoch_ha.get_recipe`
+
 Fetches a single fresh recipe directly via API on-demand with full details (prep time, difficulty, rating, calories, ingredients, category path, image) and returns it in the response variable.
 
 | Field | Description |
