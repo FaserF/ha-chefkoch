@@ -6,10 +6,26 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["//manifest.json$/"],
-      "matchStrings": ["python-chefkoch==?(?<currentValue>.+?)[\"']?\\s+"],
+      "managerFilePatterns": [
+        "//manifest.json$/"
+      ],
+      "matchStrings": [
+        "python-chefkoch==?(?<currentValue>.+?)[\"']?\\s+"
+      ],
       "datasourceTemplate": "pypi",
       "depNameTemplate": "python_chefkoch"
+    },
+    {
+      "customType": "regex",
+      "description": "Track FaserF/repo-template release version in .github/template-sync.json",
+      "managerFilePatterns": [
+        "/^\\.github/template-sync\\.json$/"
+      ],
+      "matchStrings": [
+        "\"template_ref\":\\s*\"(?<currentValue>v[^\"]+)\""
+      ],
+      "depNameTemplate": "FaserF/repo-template",
+      "datasourceTemplate": "github-releases"
     }
   ],
   "packageRules": [
@@ -50,6 +66,22 @@
         "patch"
       ],
       "automerge": true
+    },
+    {
+      "description": "Group all FaserF/repo-template updates (workflows, scripts, frontend, README, issue templates) into one PR per release",
+      "matchManagers": [
+        "github-actions",
+        "custom.regex"
+      ],
+      "matchPackageNames": [
+        "/^FaserF\\/repo-template/"
+      ],
+      "groupName": "FaserF/repo-template",
+      "pinDigests": false,
+      "automerge": false,
+      "addLabels": [
+        "template-sync"
+      ]
     }
   ]
 }
