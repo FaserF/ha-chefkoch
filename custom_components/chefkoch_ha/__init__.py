@@ -199,6 +199,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         coordinator.data = cached_data
 
     hass.data[DOMAIN][entry.entry_id] = {"coordinator": coordinator}
+    hass.data[DOMAIN][f"cache_{entry.entry_id}"] = coordinator.data
 
     async def handle_refresh_recipe(call):
         """Handle the service call to refresh recipes."""
