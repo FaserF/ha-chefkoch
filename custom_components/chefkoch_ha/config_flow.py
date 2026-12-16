@@ -18,6 +18,7 @@ from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.helpers import selector
 
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import DEFAULT_SENSORS, DEFAULT_UPDATE_INTERVAL, DOMAIN
 from .engine import DEFAULT_GLOBAL_FILTERS, RECIPE_TYPES
 from .filters import (
@@ -174,7 +175,7 @@ def advanced_filter_fields(values: dict[str, Any]) -> dict[Any, Any]:
     }
 
 
-class ChefkochConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore
+class ChefkochConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
     VERSION = 1
 
     async def async_step_user(self, user_input=None):
@@ -198,7 +199,7 @@ class ChefkochConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ign
                     )
                 },
             }
-            return self.async_create_entry(title="Chefkoch", data={}, options=options)
+            return await self.async_finish_with_privacy(title="Chefkoch", data={}, options=options)
 
         data_schema = vol.Schema(
             {
@@ -230,7 +231,7 @@ class ChefkochConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ign
         return ChefkochOptionsFlowHandler(config_entry)
 
 
-class ChefkochOptionsFlowHandler(config_entries.OptionsFlow):
+class ChefkochOptionsFlowHandler(BaseOptionsFlow):
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
         super().__init__()
         self._config_entry = config_entry

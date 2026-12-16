@@ -37,6 +37,8 @@ async def test_config_flow_user_step(mock_hass):
 
     # Create entry
     result = await flow.async_step_user({"update_interval": 12})
+    if result.get("step_id") == "privacy":
+        result = await flow.async_step_privacy({"privacy_accepted": True})
     assert result["type"] == "create_entry"
 
 
