@@ -27,6 +27,9 @@
       "cannot_connect": "Verbindung fehlgeschlagen. Bitte Host, Netzwerk oder Dienst prüfen.",
       "invalid_auth": "Ungültige Zugangsdaten.",
       "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "progress": {
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
     }
   },
   "options": {
