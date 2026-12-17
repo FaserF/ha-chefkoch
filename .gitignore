@@ -12,3 +12,5 @@ config_entry-*.json
 __pycache__/
 .venv/
 *.pyc
+node_modules/
+frontend/node_modules/
