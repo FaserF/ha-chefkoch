@@ -20,7 +20,8 @@
   ],
   "quality_scale": "platinum",
   "requirements": [
-    "get-chefkoch==1.1.0"
+    "get-chefkoch==1.1.0",
+    "faserf-ha-templates@https://github.com/FaserF/repo-template/releases/download/v2.4.0/faserf_ha_templates-2.4.0-py3-none-any.whl"
   ],
   "version": "3.1.1-dev0",
   "dependencies": [
