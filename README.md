@@ -45,20 +45,6 @@ The **Chefkoch** integration brings recipes from Germany's largest cooking platf
 
 ---
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job** — bug hunting, new features, and testing on real hardware. Test devices cost money, and every donation helps me stay independent and free up more time for open-source work.
->
-> Donations are completely voluntary — but the more support I receive, the less I depend on other income sources and the more time I can realistically invest into these GitHub projects. 💪
-
-<div align="center">
-
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-
-</div>
-
----
-
 ## Features ✨
 
 - **Official REST API v2**: Fast, stable, and clean API queries without webscraping or brittle RSS feeds.
@@ -83,7 +69,6 @@ This integration is available in the **Home Assistant Marketplace (fka HACS)** (
 2. Search for "**Chefkoch**".
 3. Click **Install** / **Download**.
 
-
 > [!TIP]
 > Home Assistant Marketplace (fka HACS) automatically tracks and installs updates for the component.
 
@@ -102,7 +87,6 @@ This integration is available in the **Home Assistant Marketplace (fka HACS)** (
 1. Go to **Settings** -> **Devices & Services**.
 2. Click **Add Integration**.
 3. Search for "Chefkoch".
-
 
 ### Accessing the data
 
