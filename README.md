@@ -59,29 +59,6 @@ The **Chefkoch** integration brings recipes from Germany's largest cooking platf
 - **No Flicker**: Sensors maintain their state during background updates or when adding new sensors.
 
 <!-- ha-marketplace:exclude-start -->
-## Installation 🛠️
-
-### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
-
-This integration is available in the **Home Assistant Marketplace (fka HACS)** (Home Assistant 2026.11+ / Home Assistant Marketplace (fka HACS)):
-
-1. Open Home Assistant and navigate to **Marketplace** (or **Home Assistant Marketplace (fka HACS)** on older releases).
-2. Search for "**Chefkoch**".
-3. Click **Install** / **Download**.
-
-> [!TIP]
-> Home Assistant Marketplace (fka HACS) automatically tracks and installs updates for the component.
-
-### 2. Manual Installation
-
-1. Download the latest [Release](https://github.com/FaserF/ha-chefkoch/releases/latest).
-2. Extract the ZIP file.
-3. Copy the `chefkoch_ha` folder to `<config>/custom_components/`.
-
-> [!WARNING]
-> Downloading directly from `main` branch without a release zip is not recommended.
-<!-- ha-marketplace:exclude-end -->
-
 ## Configuration ⚙️
 
 1. Go to **Settings** -> **Devices & Services**.
@@ -237,10 +214,6 @@ response_variable: result
 
 - Huge thanks to [@THDMoritzEnderle](https://github.com/THDMoritzEnderle/chefkoch) for the original python library.
 - Thanks to [@M-Enderle](https://github.com/M-Enderle/get-chefkoch) for the [get-chefkoch](https://github.com/M-Enderle/get-chefkoch) library.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 <!-- readme:custom-end -->
 
 <!-- readme:install-start -->
