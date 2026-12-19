@@ -12,7 +12,7 @@
   "connectivity": [
     "cloud"
   ],
-  "documentation": "https://github.com/FaserF/ha-chefkoch#readme",
+  "documentation": "https://faserf.github.io/ha-chefkoch/",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/FaserF/ha-chefkoch/issues",
   "loggers": [
