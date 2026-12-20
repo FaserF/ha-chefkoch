@@ -1,47 +1,27 @@
-﻿name: Feature Request
-description: Suggest a new feature or improvement for the Chefkoch integration
-title: '[Feature]: '
-labels: ['enhancement', 'triage']
-assignees:
-  - FaserF
+name: 🚀 Feature Request
+description: Suggest an idea or enhancement for this project.
+title: "[Feature]: "
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        ## Before You Submit
-        - 🔍 Search [existing feature requests](https://github.com/FaserF/ha-chefkoch/issues?q=is%3Aissue+label%3Aenhancement) to avoid duplicates.
-        - 📖 Check the [documentation](https://github.com/FaserF/ha-chefkoch/blob/master/README.md).
+        Feature proposals help shape future releases. Automated triage is managed by [faserf-hermes-agent[bot]](https://github.com/apps/faserf-hermes-agent).
 
   - type: textarea
-    id: problem_description
+    id: problem
     attributes:
-      label: Problem Description
-      description: Is your feature request related to a problem? Please describe it clearly.
-      placeholder: e.g. I'm always frustrated when...
+      label: Problem Statement
+      description: Is your feature request related to a specific problem or friction point?
+      placeholder: "I'm always frustrated when..."
     validations:
       required: true
 
   - type: textarea
-    id: solution_description
+    id: solution
     attributes:
       label: Proposed Solution
-      description: Describe the solution or feature you would like to see.
-      placeholder: e.g. It would be great if...
-    validations:
-      required: true
-
-  - type: dropdown
-    id: feature_area
-    attributes:
-      label: Feature Area
-      description: Which area of the integration does this feature relate to?
-      options:
-        - Recipe search / discovery
-        - Recipe data (ingredients, steps)
-        - Favorite / category filtering
-        - Meal planning
-        - Sensor / entity improvements
-        - Other
+      description: Describe the solution you'd like to see implemented.
     validations:
       required: true
 
@@ -49,8 +29,7 @@ body:
     id: alternatives
     attributes:
       label: Alternatives Considered
-      description: Describe any alternative solutions or features you have considered.
-      placeholder: e.g. I also considered...
+      description: Any alternative solutions or workarounds you've considered.
     validations:
       required: false
 
@@ -58,6 +37,6 @@ body:
     id: additional_context
     attributes:
       label: Additional Context
-      description: Add any other context, screenshots, or references about the feature request.
+      description: Add any other context, mockups, or screenshots about the feature request here.
     validations:
       required: false
