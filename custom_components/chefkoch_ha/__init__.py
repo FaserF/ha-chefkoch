@@ -134,9 +134,9 @@ async def async_update_data(hass: HomeAssistant, entry: ConfigEntry) -> dict[str
 
     # 2. Try persistent cache (survives reloads)
     if not current_data:
-        current_data = hass.data.get(DOMAIN, {}).get(f"cache_{entry.entry_id}", {})
+        current_data = hass.data.get(DOMAIN, {}).get(f"cache_{entry.entry_id}") or {}
 
-    data: dict[str, Any] = dict(current_data)
+    data: dict[str, Any] = dict(current_data or {})
 
     async def fetch_and_process_sensor(sensor_config: dict[str, Any]) -> None:
         sensor_id = sensor_config["id"]
