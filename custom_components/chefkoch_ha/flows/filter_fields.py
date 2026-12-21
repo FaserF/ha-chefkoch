@@ -18,10 +18,10 @@ from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.helpers import selector
 
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
-from .const import DEFAULT_SENSORS, DEFAULT_UPDATE_INTERVAL, DOMAIN
-from .engine import DEFAULT_GLOBAL_FILTERS, RECIPE_TYPES
-from .filters import (
+from ..config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from ..const import DEFAULT_SENSORS, DEFAULT_UPDATE_INTERVAL, DOMAIN
+from ..engine import DEFAULT_GLOBAL_FILTERS, RECIPE_TYPES
+from ..filters import (
     DIETS,
     DIFFICULTIES,
     MEAL_TYPES,
@@ -29,8 +29,8 @@ from .filters import (
     RecipeFilter,
     parse_list,
 )
-from .providers import DEFAULT_PROVIDER_ORDER, PROVIDER_LABELS
-from .recipe_fetcher import _fetch_api_suggestions
+from ..providers import DEFAULT_PROVIDER_ORDER, PROVIDER_LABELS
+from ..recipe_fetcher import _fetch_api_suggestions
 
 _LOGGER = logging.getLogger(__name__)
 
