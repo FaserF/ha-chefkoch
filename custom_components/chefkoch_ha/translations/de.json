@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Chefkoch einrichten",
-        "description": "Wähle, welche Rezept-Sensoren erstellt werden sollen, und die Standard-Gerichteart.\n\nRezepte kommen aus offiziellen Rezept-APIs (standardmäßig Chefkoch). Weitere Quellen, detaillierte Filter und eigene Such-Sensoren können später über 'Konfigurieren' bei der Integration eingerichtet werden.",
+        "description": "{start_banner}\n\nWähle, welche Rezept-Sensoren erstellt werden sollen, und die Standard-Gerichteart.\n\nRezepte kommen aus offiziellen Rezept-APIs (standardmäßig Chefkoch). Weitere Quellen, detaillierte Filter und eigene Such-Sensoren können später über 'Konfigurieren' bei der Integration eingerichtet werden.",
         "data": {
           "update_interval": "Aktualisierungsintervall (Stunden)",
           "meal_type": "Standard-Gerichteart ('Hauptgericht' für die Abendessen-Planung)",
@@ -12,7 +12,7 @@
       },
       "privacy": {
         "title": "Datenverarbeitung & Datenschutz",
-        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Externe APIs / Datenquellen:** {external_apis}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
         "data": {
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
         }
@@ -20,16 +20,27 @@
     },
     "abort": {
       "single_instance_allowed": "Es ist nur eine einzelne Instanz der Chefkoch-Integration erlaubt.",
-      "already_configured": "Dieser Dienst ist bereits eingerichtet."
+      "already_configured": "Dieser Dienst ist bereits eingerichtet.",
+      "reauth_successful": "Erneute Authentifizierung erfolgreich.",
+      "reconfigure_successful": "Konfiguration erfolgreich aktualisiert.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
     },
     "error": {
       "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
       "cannot_connect": "Verbindung fehlgeschlagen. Bitte Host, Netzwerk oder Dienst prüfen.",
       "invalid_auth": "Ungültige Zugangsdaten.",
-      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten.",
+      "timeout": "Zeitüberschreitung bei der Verbindung. Bitte erneut versuchen.",
+      "invalid_url": "Ungültiges URL-Format.",
+      "no_results": "Keine passenden Ergebnisse gefunden. Bitte Suche anpassen."
     },
     "progress": {
-      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft...",
+      "discovering": "Suche nach lokalen Diensten und Geräten...",
+      "searching": "Suche verfügbare Einträge...",
+      "validating": "Zugangsdaten werden geprüft und Metadaten geladen...",
+      "authenticating": "Authentifizierung läuft...",
+      "loading": "Optionen und Dienstfunktionen werden geladen..."
     }
   },
   "options": {
