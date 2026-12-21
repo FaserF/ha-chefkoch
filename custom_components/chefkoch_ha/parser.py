@@ -34,7 +34,7 @@ def _parse_api_time(mins: Any) -> str:
     try:
         m = int(mins)
         return str(timedelta(minutes=m))
-    except (ValueError, TypeError):
+    except ValueError, TypeError:
         return str(mins)
 
 

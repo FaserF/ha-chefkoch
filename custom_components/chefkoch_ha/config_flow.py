@@ -199,7 +199,9 @@ class ChefkochConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
                     )
                 },
             }
-            return await self.async_finish_with_privacy(title="Chefkoch", data={}, options=options)
+            return await self.async_finish_with_privacy(
+                title="Chefkoch", data={}, options=options
+            )
 
         data_schema = vol.Schema(
             {
