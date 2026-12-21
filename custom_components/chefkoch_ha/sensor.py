@@ -1,9 +1,8 @@
-from typing import Any
-
 """Sensor platform for Chefkoch."""
 
 import html
 import logging
+from typing import Any
 
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.helpers.device_registry import DeviceInfo
