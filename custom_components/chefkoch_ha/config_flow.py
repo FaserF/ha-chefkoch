@@ -116,7 +116,7 @@ def _words() -> Any:
 
 def _field(
     key: str, value: Any = None, *, required: bool = False, sticky: bool = False
-):
+) -> Any:
     """Schema key. ``sticky`` uses a default; otherwise a clearable suggestion."""
     marker = vol.Required if required else vol.Optional
     if value in (None, "", []):
@@ -178,7 +178,7 @@ def advanced_filter_fields(values: dict[str, Any]) -> dict[Any, Any]:
 class ChefkochConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
     VERSION = 1
 
-    async def async_step_user(self, user_input=None):
+    async def async_step_user(self, user_input: Any = None) -> Any:
         if self._async_current_entries():
             return self.async_abort(reason="single_instance_allowed")
         if user_input is not None:
@@ -229,7 +229,7 @@ class ChefkochConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
 
     @staticmethod
     @callback
-    def async_get_options_flow(config_entry):
+    def async_get_options_flow(config_entry: Any) -> Any:
         return ChefkochOptionsFlowHandler(config_entry)
 
 
@@ -249,7 +249,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
         self._filters_draft: dict[str, Any] = {}
 
     # ------------------------------------------------------------------ menus
-    async def async_step_init(self, user_input=None):
+    async def async_step_init(self, user_input: Any = None) -> Any:
         return self.async_show_menu(
             step_id="init",
             menu_options=[
@@ -261,18 +261,18 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
             ],
         )
 
-    async def async_step_sensors(self, user_input=None):
+    async def async_step_sensors(self, user_input: Any = None) -> Any:
         menu_options = ["add_sensor", "default_sensors"]
         if self.current_sensors:
             menu_options.extend(["edit_sensor", "remove_sensor"])
         return self.async_show_menu(step_id="sensors", menu_options=menu_options)
 
-    def _save(self):
+    def _save(self) -> Any:
         self.data["sensors"] = self.current_sensors
         return self.async_create_entry(title="", data=self.data)
 
     # -------------------------------------------------------- default sensors
-    async def async_step_default_sensors(self, user_input=None):
+    async def async_step_default_sensors(self, user_input: Any = None) -> Any:
         """Choose which of the built-in sensors should exist."""
         default_ids = [s["id"] for s in DEFAULT_SENSORS]
         present = [s["id"] for s in self.current_sensors if s["id"] in default_ids]
@@ -314,7 +314,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
         )
 
     # ------------------------------------------------------- global settings
-    async def async_step_update_interval(self, user_input=None):
+    async def async_step_update_interval(self, user_input: Any = None) -> Any:
         """Handle update interval setup."""
         if user_input is not None:
             self.data["update_interval"] = user_input["update_interval"]
@@ -334,7 +334,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
             ),
         )
 
-    async def async_step_configure_weather(self, user_input=None):
+    async def async_step_configure_weather(self, user_input: Any = None) -> Any:
         """Configure weather and seasonal specials."""
         from .recipe_fetcher import SEASONAL_MODES
 
@@ -367,7 +367,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
         )
         return self.async_show_form(step_id="configure_weather", data_schema=schema)
 
-    async def async_step_providers(self, user_input=None):
+    async def async_step_providers(self, user_input: Any = None) -> Any:
         """Choose recipe sources, their order (primary + fallbacks) and API keys."""
         errors: dict[str, str] = {}
         current = parse_list(self.data.get("providers")) or list(DEFAULT_PROVIDER_ORDER)
@@ -410,7 +410,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
             step_id="providers", data_schema=schema, errors=errors
         )
 
-    async def async_step_filters(self, user_input=None):
+    async def async_step_filters(self, user_input: Any = None) -> Any:
         """Global default filters (basic)."""
         if user_input is not None:
             self._filters_draft = _clean(user_input)
@@ -422,7 +422,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
             data_schema=vol.Schema(basic_filter_fields(values, sticky_meal=True)),
         )
 
-    async def async_step_filters_advanced(self, user_input=None):
+    async def async_step_filters_advanced(self, user_input: Any = None) -> Any:
         """Global default filters (keywords, ingredients, categories)."""
         if user_input is not None:
             self.data["filters"] = {**self._filters_draft, **_clean(user_input)}
@@ -436,7 +436,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
         )
 
     # ------------------------------------------------------------ add sensor
-    async def async_step_add_sensor(self, user_input=None):
+    async def async_step_add_sensor(self, user_input: Any = None) -> Any:
         """Step 1: Ask for search keyword to get suggestions or skip."""
         if user_input is not None:
             self.search_query = user_input.get("search_query", "").strip()
@@ -462,7 +462,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
             data_schema=vol.Schema({vol.Optional("search_query"): str}),
         )
 
-    async def async_step_add_sensor_suggestions(self, user_input=None):
+    async def async_step_add_sensor_suggestions(self, user_input: Any = None) -> Any:
         """Step 2: Choose from suggestions."""
         if user_input is not None:
             choice = user_input.get("suggestion")
@@ -496,7 +496,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
         fields[vol.Optional("configure_filters", default=False)] = bool
         return vol.Schema(fields)
 
-    async def async_step_add_sensor_form(self, user_input=None):
+    async def async_step_add_sensor_form(self, user_input: Any = None) -> Any:
         """Step 3: Sensor basics (name, type, query, source, meal type)."""
         if user_input is not None:
             data = _clean(user_input)
@@ -523,7 +523,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
         )
 
     # ----------------------------------------------------------- edit sensor
-    async def async_step_edit_sensor(self, user_input=None):
+    async def async_step_edit_sensor(self, user_input: Any = None) -> Any:
         custom_sensors = {s["id"]: s["name"] for s in self.current_sensors}
         if not custom_sensors:
             return self.async_abort(reason="no_custom_sensors")
@@ -540,7 +540,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
             (s for s in self.current_sensors if s["id"] == self.sensor_to_edit_id), None
         )
 
-    async def async_step_edit_sensor_form(self, user_input=None):
+    async def async_step_edit_sensor_form(self, user_input: Any = None) -> Any:
         sensor = self._sensor_to_edit()
         if not sensor:
             return self.async_abort(reason="no_sensors")
@@ -566,7 +566,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
         )
 
     # --------------------------------------------------- per-sensor filters
-    async def async_step_sensor_filters(self, user_input=None):
+    async def async_step_sensor_filters(self, user_input: Any = None) -> Any:
         """Detailed filters for one sensor (overrides the global defaults)."""
         if user_input is not None:
             for key in [*FILTER_BASIC_KEYS, *FILTER_ADVANCED_KEYS, *LEGACY_FILTER_KEYS]:
@@ -586,7 +586,7 @@ class ChefkochOptionsFlowHandler(BaseOptionsFlow):
         )
 
     # ---------------------------------------------------------- remove sensor
-    async def async_step_remove_sensor(self, user_input=None):
+    async def async_step_remove_sensor(self, user_input: Any = None) -> Any:
         custom_sensors = {s["id"]: s["name"] for s in self.current_sensors}
         if not custom_sensors:
             return self.async_abort(reason="no_custom_sensors")

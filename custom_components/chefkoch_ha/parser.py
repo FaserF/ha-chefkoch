@@ -243,7 +243,7 @@ def _scale_ingredient(ingredient: str, factor: float) -> str:
     if factor == 1.0 or ingredient.startswith("---"):
         return ingredient
 
-    def replace_num(match):
+    def replace_num(match: Any) -> Any:
         num_str = match.group(0).replace(",", ".")
         try:
             val = float(num_str) * factor

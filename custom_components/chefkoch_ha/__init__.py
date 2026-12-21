@@ -201,12 +201,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data[DOMAIN][entry.entry_id] = {"coordinator": coordinator}
     hass.data[DOMAIN][f"cache_{entry.entry_id}"] = coordinator.data
 
-    async def handle_refresh_recipe(call):
+    async def handle_refresh_recipe(call: Any) -> None:
         """Handle the service call to refresh recipes."""
         _LOGGER.debug("Service chefkoch_ha.refresh_recipe called")
         await coordinator.async_refresh()
 
-    async def handle_add_to_shopping_list(call):
+    async def handle_add_to_shopping_list(call: Any) -> None:
         """Add ingredients of a recipe to the shopping list."""
         entity_id = call.data.get("entity_id")
         target_servings = call.data.get("servings")
@@ -264,7 +264,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             exclude_urls=exclude_urls,
         )
 
-    async def handle_generate_meal_plan(call):
+    async def handle_generate_meal_plan(call: Any) -> Any:
         """Generate a multi-day meal plan and fire an event with the results."""
         data = call.data
         days = max(1, min(int(data.get("days", 7)), 7))
@@ -313,7 +313,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
         return {"meal_plan": meal_plan, "recipes": recipes_out, **messages}
 
-    async def handle_get_recipe(call):
+    async def handle_get_recipe(call: Any) -> Any:
         """Fetch fresh recipe(s) matching the given filters and return them."""
         data = call.data
         recipe_type = data.get("recipe_type", "random")
@@ -327,14 +327,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             **_render(recipes, data),
         }
 
-    async def handle_search_recipes(call):
+    async def handle_search_recipes(call: Any) -> Any:
         """Universal search: any provider, any filter, 1..N results."""
         data = call.data
         count = max(1, min(int(data.get("count", 5) or 5), MAX_RESULTS))
         recipes = await _get_recipes(data.get("recipe_type", "search"), data, count)
         return {"recipes": recipes, "count": len(recipes), **_render(recipes, data)}
 
-    async def handle_get_recommendations(call):
+    async def handle_get_recommendations(call: Any) -> Any:
         """Fetch N distinct curated recipes (default: weather, vegan/veg, weather)."""
         data = call.data
         count = max(1, min(int(data.get("count", 3) or 3), MAX_RESULTS))
@@ -358,7 +358,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         result.update(_render(recipes, data))
         return result
 
-    async def handle_get_recipe_details(call):
+    async def handle_get_recipe_details(call: Any) -> Any:
         """Load the full details of a Chefkoch recipe URL or id."""
         ref = str(call.data.get("url") or call.data.get("recipe_id") or "")
         recipe_id = _get_id_from_url(ref) or (ref if ref.isdigit() else None)
@@ -369,7 +369,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
         return {"recipe": recipe}
 
-    async def handle_format_recipes(call):
+    async def handle_format_recipes(call: Any) -> Any:
         """Render a list of recipes (e.g. from a previous response) for messaging."""
         recipes = call.data.get("recipes") or []
         return {"count": len(recipes), **_render(list(recipes), call.data)}

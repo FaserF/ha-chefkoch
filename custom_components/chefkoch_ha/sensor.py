@@ -1,3 +1,5 @@
+from typing import Any
+
 """Sensor platform for Chefkoch."""
 
 import html
@@ -15,7 +17,7 @@ from .const import DOMAIN
 _LOGGER = logging.getLogger(__name__)
 
 
-async def async_setup_entry(hass, entry, async_add_entities):
+async def async_setup_entry(hass: Any, entry: Any, async_add_entities: Any) -> None:
     """Set up the Chefkoch sensor platform."""
     coordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]
 
@@ -58,18 +60,18 @@ class ChefkochSensor(CoordinatorEntity, SensorEntity):
         )
 
     @property
-    def sensor_id(self):
+    def sensor_id(self) -> Any:
         """Return the unique id of the sensor config."""
         return self.sensor_config["id"]
 
     @property
-    def native_value(self):
+    def native_value(self) -> Any:
         """Return the state of the sensor."""
         data = (self.coordinator.data or {}).get(self.sensor_id, {})
         return data.get("title", "unknown")
 
     @property
-    def extra_state_attributes(self):
+    def extra_state_attributes(self) -> Any:
         """Return the state attributes."""
         data = (self.coordinator.data or {}).get(self.sensor_id, {})
 
