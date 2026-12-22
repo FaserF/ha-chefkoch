@@ -22,11 +22,7 @@ from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import DEFAULT_SENSORS, DEFAULT_UPDATE_INTERVAL, DOMAIN
 from .engine import DEFAULT_GLOBAL_FILTERS, RECIPE_TYPES
 from .filters import (
-    DIETS,
-    DIFFICULTIES,
     MEAL_TYPES,
-    SORT_MODES,
-    RecipeFilter,
     parse_list,
 )
 from .providers import DEFAULT_PROVIDER_ORDER, PROVIDER_LABELS
@@ -80,11 +76,15 @@ LEGACY_FILTER_KEYS = ["properties", "health", "prep_times", "ratings", "countrie
 SENSOR_FORM_KEYS = ["search_query", "provider", "meal_type"]
 
 
-
-from .flows.filter_fields import (
-    _clean, _field, _normalized, _number, _select, _words,
-    advanced_filter_fields, basic_filter_fields,
+from .flows.filter_fields import (  # noqa: E402
+    _clean,
+    _field,
+    _normalized,
+    _select,
+    advanced_filter_fields,
+    basic_filter_fields,
 )
+
 
 class ChefkochConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
     VERSION = 1
