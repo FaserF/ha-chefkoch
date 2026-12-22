@@ -22,11 +22,7 @@ from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import DEFAULT_SENSORS, DEFAULT_UPDATE_INTERVAL, DOMAIN
 from .engine import DEFAULT_GLOBAL_FILTERS, RECIPE_TYPES
 from .filters import (
-    DIETS,
-    DIFFICULTIES,
     MEAL_TYPES,
-    SORT_MODES,
-    RecipeFilter,
     parse_list,
 )
 from .providers import DEFAULT_PROVIDER_ORDER, PROVIDER_LABELS
@@ -84,9 +80,7 @@ from .flows.filter_fields import (
     _clean,
     _field,
     _normalized,
-    _number,
     _select,
-    _words,
     advanced_filter_fields,
     basic_filter_fields,
 )
