@@ -80,11 +80,17 @@ LEGACY_FILTER_KEYS = ["properties", "health", "prep_times", "ratings", "countrie
 SENSOR_FORM_KEYS = ["search_query", "provider", "meal_type"]
 
 
-
 from .flows.filter_fields import (
-    _clean, _field, _normalized, _number, _select, _words,
-    advanced_filter_fields, basic_filter_fields,
+    _clean,
+    _field,
+    _normalized,
+    _number,
+    _select,
+    _words,
+    advanced_filter_fields,
+    basic_filter_fields,
 )
+
 
 class ChefkochConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
     VERSION = 1

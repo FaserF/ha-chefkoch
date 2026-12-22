@@ -1,0 +1,20 @@
+line_limit:
+  exclude:
+  - path: custom_components/chefkoch_ha/static/panel/chefkoch-ha-panel.js
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/chefkoch_ha/services.yaml
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/chefkoch_ha/config_flow_introspection.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/chefkoch_ha/config_flow_helpers.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/chefkoch_ha/config_flow_base.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/chefkoch_ha/recipe_fetcher.py
+    reason: legacy pre-v8 file pending modular split
+  - path: tests/test_init.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/chefkoch_ha/config_flow.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/chefkoch_ha/filters.py
+    reason: legacy pre-v8 file pending modular split

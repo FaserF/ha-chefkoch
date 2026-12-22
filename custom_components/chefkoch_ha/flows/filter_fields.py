@@ -80,7 +80,6 @@ LEGACY_FILTER_KEYS = ["properties", "health", "prep_times", "ratings", "countrie
 SENSOR_FORM_KEYS = ["search_query", "provider", "meal_type"]
 
 
-
 def _select(
     options: list[str],
     translation_key: str,
@@ -174,5 +173,3 @@ def advanced_filter_fields(values: dict[str, Any]) -> dict[Any, Any]:
         ),
         _field("max_calories", cur.get("max_calories")): _number(50, 3000, 50, "kcal"),
     }
-
-
