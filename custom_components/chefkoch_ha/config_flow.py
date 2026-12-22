@@ -76,7 +76,7 @@ LEGACY_FILTER_KEYS = ["properties", "health", "prep_times", "ratings", "countrie
 SENSOR_FORM_KEYS = ["search_query", "provider", "meal_type"]
 
 
-from .flows.filter_fields import (
+from .flows.filter_fields import (  # noqa: E402
     _clean,
     _field,
     _normalized,
