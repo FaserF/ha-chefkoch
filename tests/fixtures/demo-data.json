@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "domain": "chefkoch_ha",
+  "integration_name": "Chefkoch",
+  "panel": {
+    "element": "chefkoch-ha-panel",
+    "entry": "custom_components/chefkoch_ha/static/panel/chefkoch-ha-panel.js",
+    "title": "Chefkoch"
+  },
+  "config_entries": [
+    {
+      "entry_id": "chefkoch_ha_demo_entry",
+      "domain": "chefkoch_ha",
+      "title": "Chefkoch (Demo)",
+      "state": "loaded",
+      "supports_options": true
+    }
+  ],
+  "devices": [
+    {
+      "id": "chefkoch_ha_demo_device",
+      "name": "Chefkoch Hub",
+      "manufacturer": "FaserF",
+      "model": "Chefkoch",
+      "sw_version": "1.0.0",
+      "identifiers": [["chefkoch_ha", "demo"]]
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "sensor.chefkoch_ha_status",
+      "platform": "chefkoch_ha",
+      "device_id": "chefkoch_ha_demo_device",
+      "config_entry_id": "chefkoch_ha_demo_entry",
+      "name": "Status",
+      "original_name": "Status",
+      "disabled_by": null
+    },
+    {
+      "entity_id": "switch.chefkoch_ha_enabled",
+      "platform": "chefkoch_ha",
+      "device_id": "chefkoch_ha_demo_device",
+      "config_entry_id": "chefkoch_ha_demo_entry",
+      "name": "Enabled",
+      "original_name": "Enabled",
+      "disabled_by": null
+    }
+  ],
+  "states": {
+    "sensor.chefkoch_ha_status": {
+      "entity_id": "sensor.chefkoch_ha_status",
+      "state": "Connected",
+      "attributes": { "friendly_name": "Status" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    },
+    "switch.chefkoch_ha_enabled": {
+      "entity_id": "switch.chefkoch_ha_enabled",
+      "state": "on",
+      "attributes": { "friendly_name": "Enabled" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    }
+  },
+  "options_flow": {
+    "flow_id": "chefkoch_ha_demo_flow",
+    "type": "form",
+    "step_id": "init",
+    "data_schema": [
+      { "name": "scan_interval", "type": "integer", "default": 30, "description": { "suggested_value": 30 } }
+    ]
+  },
+  "translations": {},
+  "ws_responses": {},
+  "scenarios": {
+    "default": { "label": "Normal Operation", "states": {} },
+    "attention": {
+      "label": "Warning State",
+      "states": {
+        "sensor.chefkoch_ha_status": { "state": "Degraded", "attributes": { "friendly_name": "Status" } }
+      }
+    }
+  }
+}
