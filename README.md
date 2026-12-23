@@ -65,6 +65,8 @@ Homeassistant Integration for Chefkoch.de reciepes fetching (`v3.1.1-dev0`)
 | `meal_type` | `config:user, options:filters, options:add_sensor_form, options:edit_sensor_form` | `string/auto` | Default meal type (use 'main' for dinner planning) |
 | `default_sensors` | `config:user, options:default_sensors` | `string/auto` | Sensors to create |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
+| `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 | `diets` | `options:filters, options:sensor_filters` | `option` | Diets |
 | `max_total_minutes` | `options:filters, options:sensor_filters` | `option` | Max. total time (minutes) |
 | `min_rating` | `options:filters, options:sensor_filters` | `option` | Min. rating (1-5) |
