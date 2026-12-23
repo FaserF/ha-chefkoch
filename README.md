@@ -35,186 +35,83 @@ Homeassistant Integration for Chefkoch.de reciepes fetching
 [🛡️ Security](https://faserf.github.io/ha-chefkoch/security/)
 <!-- readme:docs-end -->
 
-<!-- readme:custom-start -->
-[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-chefkoch/latest/chefkoch_ha.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-chefkoch/releases)
-<!-- ha-marketplace:exclude-end -->
+<!-- readme:auto-start -->
 
-# Chefkoch Home Assistant Integration 👨‍🍳
+## 🏗️ Architecture Overview
 
-The **Chefkoch** integration brings recipes from Germany's largest cooking platform, [Chefkoch.de](https://www.chefkoch.de/), directly into Home Assistant via the official Chefkoch REST API (100% pure API, zero webscraping).
+Homeassistant Integration for Chefkoch.de reciepes fetching (`v3.1.1-dev0`)
 
----
+- **Type:** `ha-integration`
+- **Repository:** `https://github.com/FaserF/ha-chefkoch`
+- **HA Domain:** `chefkoch_ha` (`cloud_polling`)
+- **Detected CLI Flags:** 3 option(s)
 
-## Features ✨
+## 📋 Prerequisites
 
-- **Official REST API v2**: Fast, stable, and clean API queries without webscraping or brittle RSS feeds.
-- **Weather & Seasonal Intelligence**: Automatically suggests recipes based on current outdoor temperatures and conditions (light salads/wraps/bowls in summer; hearty soups/stews/casseroles in winter; seasonal specials for Halloween, Christmas, and Easter).
-- **Daily Inspiration**: Automatically gets top-rated and trending daily recommendations from Chefkoch.
-- **Search Suggestions**: Get real-time autocomplete suggestions from Chefkoch when adding or configuring sensors.
-- **Plus-Filter**: Automatically filters out "Chefkoch Plus" recipes that are behind a paywall.
-- **Random Recipes**: Discover new meals with random recipe sensors (Standard, Weather, Vegan, Vegetarian, Baking).
-- **Custom Search**: Create sensors for specific queries (e.g., "Lasagne", "Vegan Burger", "Kürbis").
-- **Rich Data**: Attributes include ingredients, instructions, preparation time, nutritional info (protein, fat, carbs), cuisine style, saved cookbook count (`saved_recipes_count`), view count (`view_count`), top user comments (`top_comments`), subtitle, tags, category path (`category_breadcrumb`), author notes (`author_notes`), video links/IDs, and images.
-- **Meal Plan**: Generate a multi-day recipe plan via the `chefkoch_ha.generate_meal_plan` service; results are fired as a `chefkoch_meal_plan_generated` event.
-- **No Flicker**: Sensors maintain their state during background updates or when adding new sensors.
+- Home Assistant `2025.1.0+`
+- HACS / Home Assistant Marketplace (recommended) or manual copy
 
-<!-- ha-marketplace:exclude-start -->
-## Configuration ⚙️
+## 🚀 Quickstart
 
-1. Go to **Settings** -> **Devices & Services**.
-2. Click **Add Integration**.
-3. Search for "Chefkoch".
+1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/chefkoch_ha` into your HA `/config/custom_components/`.
+2. Restart Home Assistant.
+3. Go to **Settings → Devices & Services → Add Integration** and select **Chefkoch**.
 
-### Accessing the data
+## ⚙️ Configuration
 
-By default, the following sensors are created:
+| Key | Scope | Type | Description |
+| :--- | :--- | :--- | :--- |
+| `update_interval` | `config:user, options:update_interval` | `string/auto` | Update interval (hours) |
+| `meal_type` | `config:user, options:filters, options:add_sensor_form, options:edit_sensor_form` | `string/auto` | Default meal type (use 'main' for dinner planning) |
+| `default_sensors` | `config:user, options:default_sensors` | `string/auto` | Sensors to create |
+| `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `diets` | `options:filters, options:sensor_filters` | `option` | Diets |
+| `max_total_minutes` | `options:filters, options:sensor_filters` | `option` | Max. total time (minutes) |
+| `min_rating` | `options:filters, options:sensor_filters` | `option` | Min. rating (1-5) |
+| `max_difficulty` | `options:filters, options:sensor_filters` | `option` | Max. difficulty |
+| `sort` | `options:filters, options:sensor_filters` | `option` | Sort order |
+| `include_keywords` | `options:filters_advanced, options:sensor_filters` | `option` | Must contain one of |
+| `exclude_keywords` | `options:filters_advanced, options:sensor_filters` | `option` | Must not contain (title, tags, category) |
+| `exclude_ingredients` | `options:filters_advanced, options:sensor_filters` | `option` | Excluded ingredients |
+| `categories` | `options:filters_advanced, options:sensor_filters` | `option` | Only these categories / cuisines |
+| `exclude_categories` | `options:filters_advanced, options:sensor_filters` | `option` | Excluded categories |
+| `max_calories` | `options:filters_advanced, options:sensor_filters` | `option` | Max. calories per serving |
+| `primary_provider` | `options:providers` | `option` | Primary source |
+| `fallback_providers` | `options:providers` | `option` | Fallback sources |
+| `spoonacular_api_key` | `options:providers` | `option` | Spoonacular API key |
+| `search_query` | `options:add_sensor, options:add_sensor_form, options:edit_sensor_form` | `option` | Keyword (e.g., 'Pasta') |
+| `suggestion` | `options:add_sensor_suggestions` | `option` | Suggestions |
+| `name` | `options:add_sensor_form, options:edit_sensor_form` | `option` | Sensor name (e.g., 'Quick dinner') |
+| `type` | `options:add_sensor_form` | `option` | Sensor type |
+| `provider` | `options:add_sensor_form, options:edit_sensor_form` | `option` | Recipe source |
+| `configure_filters` | `options:add_sensor_form, options:edit_sensor_form` | `option` | Configure detailed filters |
+| `sensor_id` | `options:edit_sensor` | `option` | Sensor |
+| `sensors_to_remove` | `options:remove_sensor` | `option` | Select sensors to remove |
+| `weather_seasonal_mode` | `options:configure_weather` | `option` | Seasonal Theme Mode |
+| `include_holiday_specials` | `options:configure_weather` | `option` | Include holiday specials (Halloween, Christmas, Easter) |
+| `weather_entity` | `options:configure_weather` | `option` | Weather Entity (optional) |
 
-- `sensor.chefkoch_daily_recipe`: Daily recipe recommendation from Chefkoch
-- `sensor.chefkoch_weather_recipe`: Weather- and season-adaptive recipe (hot weather light/salads, cold weather stews/soul food, holiday specials)
-- `sensor.chefkoch_random_recipe`: Random recipe
-- `sensor.chefkoch_vegan_recipe`: Vegan recipe
-- `sensor.chefkoch_vegetarian_recipe`: Vegetarian recipe
-- `sensor.chefkoch_random_baking_recipe`: Random baking recipe
+## 🔌 Services & Endpoints
 
-### Weather & Seasonal Customization
+**Home Assistant Services:** `chefkoch_ha.add_to_shopping_list`, `chefkoch_ha.format_recipes`, `chefkoch_ha.generate_meal_plan`, `chefkoch_ha.get_recipe`, `chefkoch_ha.get_recipe_details`, `chefkoch_ha.get_recommendations`, `chefkoch_ha.refresh_recipe`, `chefkoch_ha.search_recipes`
 
-You can tune the weather-adaptive sensor via **Settings > Devices & Services > Chefkoch > Configure > Configure Weather & Seasonal Sensor**:
+## 🔗 Automatic FaserF Ecosystem Connectors
 
-- **Seasonal Mode**: Automatic outdoor temperature & seasonal sync (`auto`), seasonal forced modes (`spring`, `summer`, `autumn`, `winter`), or holiday specials (`halloween`, `christmas`, `easter`).
-- **Holiday Specials**: Toggle automatic holiday-themed recipes during special weeks (e.g., Halloween treats & pumpkin dishes; Christmas cookies & roasts).
-- **Weather Entity**: Choose an outdoor weather entity (e.g., `weather.home`) to track local temperature and outdoor conditions.
+| Connector | Protocol | Integration |
+| :--- | :--- | :--- |
+| **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
-## Custom Search Sensors
+## 🛠️ Troubleshooting
 
-You can create sensors that match your exact needs using the configuration wizard.
+- `cannot_connect`: Failed to connect. Please check host, network, or service availability.
+- `invalid_auth`: Invalid authentication credentials.
+- `invalid_url`: Invalid URL format.
+- `no_results`: No matching results found. Please adjust your search.
+- `privacy_required`: Please confirm the data processing notice to continue.
+- `timeout`: Connection timed out. Please try again.
+- `unknown`: Unexpected error occurred.
 
-1. Go to **Settings > Devices & Services** and find your Chefkoch integration.
-2. Click **Configure**.
-3. Select "**Add a new Search Sensor**".
-4. Enter a keyword (e.g. "Pasta").
-5. Choose from the **Autocomplete Suggestions** or enter a custom search term.
-
-The integration will then find a random matching recipe for that term on every update.
-
-## Automation Example
-
-Send a notification with the daily recipe:
-
-```yaml
-alias: "Daily Random Recipe"
-description: "Sends a daily random recipe message with attribute details."
-mode: single
-trigger:
-  - platform: time
-    at: "09:00:00"
-action:
-  - service: notify.notify
-    data:
-      title: "Recipe of the Day 👨‍🍳"
-      message: >
-        Here's a random recipe for you today! 🎉
-
-        **Recipe:** {{ states('sensor.chefkoch_random_recipe') }}
-
-        **Preparation Time:** {{ state_attr('sensor.chefkoch_random_recipe', 'totalTime') }}
-        **Nutrition:** {{ state_attr('sensor.chefkoch_random_recipe', 'calories') }}, {{ state_attr('sensor.chefkoch_random_recipe', 'protein') }} Protein, {{ state_attr('sensor.chefkoch_random_recipe', 'fat') }} Fett, {{ state_attr('sensor.chefkoch_random_recipe', 'carbohydrates') }} Kohlenhydrate
-        **Instructions:** {{ state_attr('sensor.chefkoch_random_recipe', 'instructions') | truncate(200) }}
-
-        [View Recipe]({{ state_attr('sensor.chefkoch_random_recipe', 'url') }})
-      data:
-        image: "{{ state_attr('sensor.chefkoch_random_recipe', 'image_url') }}"
-```
-
-### Forcing an Update
-
-If you don't want to wait for the update interval, you can force all Chefkoch sensors to refresh:
-
-```yaml
-service: chefkoch_ha.refresh_recipe
-target:
-  entity_id: sensor.chefkoch_random_recipe
-```
-
-## Services 🛠️
-
-### `chefkoch_ha.refresh_recipe`
-
-Forces an immediate refresh of all recipes.
-
-### `chefkoch_ha.add_to_shopping_list`
-
-Adds all ingredients from a specific Chefkoch sensor to the Home Assistant shopping list.
-
-| Field | Description |
-| :--- | :--- |
-| `entity_id` | (Required) The entity ID of the Chefkoch sensor (e.g., `sensor.chefkoch_daily_recipe`). |
-| `servings` | (Optional) Target number of servings to dynamically scale ingredient quantities (e.g., `2`). |
-
-### `chefkoch_ha.generate_meal_plan`
-
-Generates a multi-day meal plan with recipe suggestions. Fires a `chefkoch_meal_plan_generated` event on the Home Assistant event bus with the results.
-
-| Field | Description |
-| :--- | :--- |
-| `days` | (Optional, 1–7) Number of days to generate recipes for. Defaults to `7`. |
-| `query` | (Optional) Search query or diet keyword (e.g., `Vegetarisch`, `Pasta`, `Schnell`). |
-
-**Event payload** (`chefkoch_meal_plan_generated`):
-
-```json
-{
-  "meal_plan": [
-    {"day": 1, "title": "Spaghetti Carbonara", "url": "https://www.chefkoch.de/rezepte/..."},
-    ...
-  ],
-  "days": 7,
-  "query": "Vegetarisch"
-}
-```
-
-### `chefkoch_ha.get_recommendations`
-
-Fetches 3 distinct curated recipes directly via API without needing an integration reload or refreshing sensor states. Returns response data directly via `response_variable`:
-
-- `recipe_1`: Weather/seasonal dish (e.g. salads/wraps in summer, stews/soups in winter, holiday specials)
-- `recipe_2`: Vegetarian or vegan dish
-- `recipe_3`: Alternative weather/seasonal dish (guaranteed distinct from #1)
-
-```yaml
-service: chefkoch_ha.get_recommendations
-response_variable: food_recs
-
-# Access in automations or scripts:
-# {{ food_recs.recipe_1.title }} ({{ food_recs.recipe_1.url }})
-# {{ food_recs.recipe_2.title }} ({{ food_recs.recipe_2.url }})
-# {{ food_recs.recipe_3.title }} ({{ food_recs.recipe_3.url }})
-```
-
-### `chefkoch_ha.get_recipe`
-
-Fetches a single fresh recipe directly via API on-demand with full details (prep time, difficulty, rating, calories, ingredients, category path, image) and returns it in the response variable.
-
-| Field | Description |
-| :--- | :--- |
-| `recipe_type` | (Optional) Recipe type: `random`, `weather`, `vegan`, `vegetarian`, `baking`, or `search`. Default: `random`. |
-| `query` | (Optional) Custom search term or ingredient (e.g., `Pasta`, `Kürbis`, `Tofu`). |
-
-```yaml
-service: chefkoch_ha.get_recipe
-data:
-  recipe_type: weather
-response_variable: result
-
-# Access in automations or scripts:
-# {{ result.recipe.title }} - {{ result.recipe.url }}
-# {{ result.recipe.totalTime }} | {{ result.recipe.calories }}
-```
-
-## Credits
-
-- Huge thanks to [@THDMoritzEnderle](https://github.com/THDMoritzEnderle/chefkoch) for the original python library.
-- Thanks to [@M-Enderle](https://github.com/M-Enderle/get-chefkoch) for the [get-chefkoch](https://github.com/M-Enderle/get-chefkoch) library.
-<!-- readme:custom-end -->
+<!-- readme:auto-end -->
 
 <!-- readme:install-start -->
 <!-- ha-marketplace:exclude-start -->
