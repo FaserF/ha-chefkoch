@@ -1,0 +1,19 @@
+{
+  "entity": {
+    "sensor": {
+      "recipe": {
+        "default": "mdi:silverware-fork-knife"
+      }
+    }
+  },
+  "services": {
+    "refresh_recipe": "mdi:refresh",
+    "add_to_shopping_list": "mdi:cart-plus",
+    "generate_meal_plan": "mdi:calendar-text",
+    "get_recipe": "mdi:book-open-variant",
+    "search_recipes": "mdi:magnify",
+    "get_recommendations": "mdi:star-outline",
+    "get_recipe_details": "mdi:information-outline",
+    "format_recipes": "mdi:format-list-bulleted"
+  }
+}
