@@ -41,6 +41,7 @@ Mandatory operational guidelines and standards for AI coding agents (Antigravity
 - **Bot Verification Link:** Reference the official GitHub App for information on automated agent actions:
 
   [Hermes Agent GitHub App](https://github.com/apps/faserf-hermes-agent)
+
 ---
 
 <!-- faserf-agents-tooling-v10 -->
