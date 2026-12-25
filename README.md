@@ -1,14 +1,14 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=Chefkoch&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Homeassistant%20Integration%20for%20Chefkoch.de%20reciepes%20fetching&descAlignY=68&descSize=18" alt="Chefkoch Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-chefkoch" alt="Chefkoch Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # Chefkoch
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-chefkoch/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-chefkoch/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-chefkoch/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-chefkoch/actions/workflows/ci.yml)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-chefkoch/latest/chefkoch_ha.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-chefkoch/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-chefkoch?style=flat-square)](https://github.com/FaserF/ha-chefkoch/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-chefkoch.svg?style=flat-square)](LICENSE)
@@ -21,10 +21,7 @@ Homeassistant Integration for Chefkoch.de reciepes fetching
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-chefkoch/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-chefkoch/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-chefkoch/) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-chefkoch/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
