@@ -1,3 +1,4 @@
+from .pii_migration import async_sanitize_entry_and_registry
 """Chefkoch integration for Home Assistant."""
 
 import asyncio
