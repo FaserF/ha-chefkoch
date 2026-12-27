@@ -1,7 +1,8 @@
-from .pii_migration import async_sanitize_entry_and_registry
 """Chefkoch integration for Home Assistant."""
 
+
 import asyncio
+import contextlib
 import logging
 import random
 import re
@@ -39,6 +40,7 @@ from .parser import (
     fetch_recipe_attributes_from_api,
     fetch_recipe_comments_from_api,
 )
+from .pii_migration import async_sanitize_entry_and_registry
 from .recipe_fetcher import (
     _fetch_recipe_url,
     _get_daily_url,
@@ -180,6 +182,7 @@ async def async_update_data(hass: HomeAssistant, entry: ConfigEntry) -> dict[str
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up platform from a ConfigEntry."""
+    await async_sanitize_entry_and_registry(hass, entry, "Chefkoch")
     hass.data.setdefault(DOMAIN, {})
 
     update_interval_hours = entry.options.get(
@@ -226,12 +229,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             orig_servings_str = str(state.attributes.get("servings", ""))
             m = re.search(r"\d+", orig_servings_str)
             if m:
-                try:
+                with contextlib.suppress(ValueError):
                     orig_servings = int(m.group(0))
                     if orig_servings > 0:
                         scale_factor = float(target_servings) / float(orig_servings)
-                except ValueError:
-                    pass
 
         for ingredient in ingredients:
             item_name = (

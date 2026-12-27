@@ -8,6 +8,11 @@
           "update_interval": "Aktualisierungsintervall (Stunden)",
           "meal_type": "Standard-Gerichteart ('Hauptgericht' für die Abendessen-Planung)",
           "default_sensors": "Zu erstellende Sensoren"
+        },
+        "data_description": {
+          "update_interval": "Stunden zwischen automatischen Rezept-Aktualisierungen.",
+          "meal_type": "Standard-Mahlzeitentyp für neu erstellte Rezept-Sensoren.",
+          "default_sensors": "Wähle, welche integrierten Rezept-Sensoren automatisch erstellt werden."
         }
       },
       "privacy": {
@@ -17,6 +22,11 @@
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie",
           "sentinel_issues_opt_in": "Optional: Geschwärzte Fehler- & Diagnoseberichte über HA Sentinel teilen",
           "sentinel_analytics_opt_in": "Optional: Anonyme Nutzungszähler über HA Sentinel teilen"
+        },
+        "data_description": {
+          "privacy_accepted": "Bestätige, dass du verstehst, wie diese Integration Daten lokal und mit dem konfigurierten Dienst verarbeitet.",
+          "sentinel_issues_opt_in": "Optional: sendet bereinigte Fehler- und Diagnoseberichte an HA Sentinel, um Bugs früh zu erkennen.",
+          "sentinel_analytics_opt_in": "Optional: sendet anonyme, aggregierte Nutzungszähler an HA Sentinel (ohne personenbezogene Daten)."
         }
       }
     },
@@ -62,6 +72,9 @@
             "description": "Optionaler GitHub-API-Token für höhere Limits (5.000 Anfr./h). Wenn HA Sentinel installiert und mit GitHub verbunden ist, wird es automatisch genutzt.",
             "data": {
               "github_token": "GitHub Personal Access Token (optionales Override)"
+            },
+            "data_description": {
+              "github_token": "Optionales GitHub-Token zur Erhöhung des API-Rate-Limits für Update-Prüfungen."
             }
           }
         }
@@ -80,12 +93,18 @@
         "description": "Wähle die gewünschten Standard-Sensoren. Eigene Sensoren bleiben unberührt.",
         "data": {
           "default_sensors": "Standard-Sensoren"
+        },
+        "data_description": {
+          "default_sensors": "Lege fest, welche integrierten Chefkoch-Sensoren aktiv sind."
         }
       },
       "update_interval": {
         "title": "Aktualisierungsintervall festlegen",
         "data": {
           "update_interval": "Aktualisierungsintervall in Stunden (mindestens 1)"
+        },
+        "data_description": {
+          "update_interval": "Stunden zwischen Rezept-Abrufen (mindestens 1 Stunde)."
         }
       },
       "filters": {
@@ -98,6 +117,14 @@
           "min_rating": "Min. Bewertung (1-5)",
           "max_difficulty": "Max. Schwierigkeit",
           "sort": "Sortierung"
+        },
+        "data_description": {
+          "meal_type": "Schränkt globale Rezeptvorschläge auf eine Mahlzeit ein.",
+          "diets": "Nur Rezepte anzeigen, die allen gewählten Ernährungsformen entsprechen.",
+          "max_total_minutes": "Maximale gesamte Vorbereitungs- und Kochzeit in Minuten.",
+          "min_rating": "Mindestbewertung (1–5 Sterne).",
+          "max_difficulty": "Maximal erlaubter Schwierigkeitsgrad.",
+          "sort": "Sortierreihenfolge für passende Rezepte."
         }
       },
       "filters_advanced": {
@@ -110,6 +137,14 @@
           "categories": "Nur diese Kategorien / Länderküchen",
           "exclude_categories": "Ausgeschlossene Kategorien",
           "max_calories": "Max. Kalorien pro Portion"
+        },
+        "data_description": {
+          "include_keywords": "Kommagetrennte Begriffe, von denen mindestens einer vorkommen muss.",
+          "exclude_keywords": "Kommagetrennte Begriffe zum Ausschließen von Rezepten (Titel, Tags, Kategorie).",
+          "exclude_ingredients": "Kommagetrennte Zutaten, die ausgeschlossen werden (z. B. Allergien).",
+          "categories": "Nur Rezepte aus diesen Kategorien oder Küchen verwenden.",
+          "exclude_categories": "Rezepte aus diesen Kategorien oder Küchen ausschließen.",
+          "max_calories": "Maximale Kalorien pro Portion (leer lassen für kein Limit)."
         }
       },
       "providers": {
@@ -119,6 +154,11 @@
           "primary_provider": "Primäre Quelle",
           "fallback_providers": "Ersatzquellen",
           "spoonacular_api_key": "Spoonacular API-Schlüssel"
+        },
+        "data_description": {
+          "primary_provider": "Bevorzugte Rezeptquelle, die zuerst abgefragt wird.",
+          "fallback_providers": "Ausweichquellen, falls die primäre Quelle kein Ergebnis liefert.",
+          "spoonacular_api_key": "Optionaler API-Schlüssel, nur für den Anbieter Spoonacular erforderlich."
         }
       },
       "add_sensor": {
@@ -126,6 +166,9 @@
         "description": "Gib einen Suchbegriff ein, um Vorschläge von Chefkoch zu erhalten, oder lass das Feld leer für eine manuelle Eingabe.",
         "data": {
           "search_query": "Suchbegriff (z.B. 'Pasta')"
+        },
+        "data_description": {
+          "search_query": "Suchbegriff für Rezeptvorschläge (z. B. Pasta)."
         }
       },
       "add_sensor_suggestions": {
@@ -133,6 +176,9 @@
         "description": "Wähle einen der auf Chefkoch gefundenen Vorschläge aus.",
         "data": {
           "suggestion": "Vorschläge"
+        },
+        "data_description": {
+          "suggestion": "Wähle einen der Live-Suchvorschläge aus der Rezept-API."
         }
       },
       "add_sensor_form": {
@@ -145,6 +191,14 @@
           "provider": "Rezeptquelle",
           "meal_type": "Gerichteart",
           "configure_filters": "Detaillierte Filter konfigurieren"
+        },
+        "data_description": {
+          "name": "Anzeigename für den neuen eigenen Rezept-Sensor.",
+          "type": "Art der Rezeptauswahl (Tagestipp, Suche, Wetter/Saison usw.).",
+          "search_query": "Suchbegriff für passende Rezepte.",
+          "provider": "Rezeptquelle gezielt für diesen Sensor überschreiben.",
+          "meal_type": "Standard-Mahlzeitentyp für diesen Sensor überschreiben.",
+          "configure_filters": "Öffnet direkt nach dem Anlegen die Detailfilter."
         }
       },
       "edit_sensor_form": {
@@ -156,6 +210,13 @@
           "provider": "Rezeptquelle",
           "meal_type": "Gerichteart",
           "configure_filters": "Detaillierte Filter konfigurieren"
+        },
+        "data_description": {
+          "name": "Aktualisierter Anzeigename für den gewählten Sensor.",
+          "search_query": "Aktualisierter Suchbegriff für diesen Sensor.",
+          "provider": "Rezeptquelle gezielt für diesen Sensor überschreiben.",
+          "meal_type": "Mahlzeitentyp-Filter für diesen Sensor überschreiben.",
+          "configure_filters": "Öffnet nach dem Speichern die Detailfilter des Sensors."
         }
       },
       "sensor_filters": {
@@ -173,18 +234,37 @@
           "categories": "Nur diese Kategorien / Länderküchen",
           "exclude_categories": "Ausgeschlossene Kategorien",
           "max_calories": "Max. Kalorien pro Portion"
+        },
+        "data_description": {
+          "diets": "Nur Rezepte anzeigen, die allen gewählten Ernährungsformen entsprechen.",
+          "max_total_minutes": "Maximale gesamte Vorbereitungs- und Kochzeit in Minuten.",
+          "min_rating": "Mindestbewertung (1–5 Sterne).",
+          "max_difficulty": "Maximal erlaubter Schwierigkeitsgrad für diesen Sensor.",
+          "sort": "Sortierreihenfolge für passende Rezepte.",
+          "include_keywords": "Kommagetrennte Begriffe, von denen mindestens einer zutreffen muss.",
+          "exclude_keywords": "Kommagetrennte Begriffe zum Ausschließen von Rezepten.",
+          "exclude_ingredients": "Kommagetrennte Zutaten, die für diesen Sensor ausgeschlossen werden.",
+          "categories": "Nur Rezepte aus diesen Kategorien oder Küchen verwenden.",
+          "exclude_categories": "Rezepte aus diesen Kategorien oder Küchen ausschließen.",
+          "max_calories": "Maximale Kalorien pro Portion für diesen Sensor."
         }
       },
       "edit_sensor": {
         "title": "Sensor zum Bearbeiten auswählen",
         "data": {
           "sensor_id": "Sensor"
+        },
+        "data_description": {
+          "sensor_id": "Wähle den eigenen Rezept-Sensor zum Bearbeiten aus."
         }
       },
       "remove_sensor": {
         "title": "Sensoren entfernen",
         "data": {
           "sensors_to_remove": "Sensoren zum Entfernen auswählen"
+        },
+        "data_description": {
+          "sensors_to_remove": "Wähle einen oder mehrere eigene Rezept-Sensoren zum Löschen."
         }
       },
       "configure_weather": {
@@ -194,6 +274,11 @@
           "weather_seasonal_mode": "Saison- & Themen-Modus",
           "include_holiday_specials": "Feiertags-Specials berücksichtigen (Halloween, Weihnachten, Ostern)",
           "weather_entity": "Wetter-Entität (optional)"
+        },
+        "data_description": {
+          "weather_seasonal_mode": "Automatische Wetter-/Saisonerkennung oder feste Saison erzwingen.",
+          "include_holiday_specials": "Feiertags-Rezepte zu Halloween, Weihnachten und Ostern einbeziehen.",
+          "weather_entity": "Optionale Home-Assistant-Wetterentität für temperaturabhängige Vorschläge."
         }
       }
     },

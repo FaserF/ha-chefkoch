@@ -8,6 +8,11 @@
           "update_interval": "Update interval (hours)",
           "meal_type": "Default meal type (use 'main' for dinner planning)",
           "default_sensors": "Sensors to create"
+        },
+        "data_description": {
+          "update_interval": "Hours between automatic recipe refreshes.",
+          "meal_type": "Default meal type applied to newly created recipe sensors.",
+          "default_sensors": "Select which built-in recipe sensors should be created automatically."
         }
       },
       "privacy": {
@@ -17,6 +22,11 @@
           "privacy_accepted": "I understand and accept this data processing",
           "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
           "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
+        },
+        "data_description": {
+          "privacy_accepted": "Confirm that you understand how this integration processes data locally and with the configured upstream service.",
+          "sentinel_issues_opt_in": "Optional: send redacted diagnostics and error reports to HA Sentinel to help detect bugs early.",
+          "sentinel_analytics_opt_in": "Optional: send anonymous, aggregated usage counters to HA Sentinel (no personal data)."
         }
       }
     },
@@ -62,6 +72,9 @@
             "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
             "data": {
               "github_token": "GitHub Personal Access Token (optional override)"
+            },
+            "data_description": {
+              "github_token": "Optional GitHub token to raise API rate limits for integration self-update checks."
             }
           }
         }
@@ -80,12 +93,18 @@
         "description": "Select the built-in sensors you want to have. Your own sensors are not affected.",
         "data": {
           "default_sensors": "Built-in sensors"
+        },
+        "data_description": {
+          "default_sensors": "Toggle which built-in Chefkoch recipe sensors are enabled."
         }
       },
       "update_interval": {
         "title": "Set Update Interval",
         "data": {
           "update_interval": "Update interval in hours (minimum 1)"
+        },
+        "data_description": {
+          "update_interval": "Hours between recipe refreshes (minimum 1 hour)."
         }
       },
       "filters": {
@@ -98,6 +117,14 @@
           "min_rating": "Min. rating (1-5)",
           "max_difficulty": "Max. difficulty",
           "sort": "Sort order"
+        },
+        "data_description": {
+          "meal_type": "Restrict global recipe picks to a specific meal type.",
+          "diets": "Only return recipes matching all selected dietary requirements.",
+          "max_total_minutes": "Maximum total preparation and cooking time in minutes.",
+          "min_rating": "Minimum average user rating (1–5 stars).",
+          "max_difficulty": "Highest allowed recipe difficulty level.",
+          "sort": "Order used when picking matching recipes."
         }
       },
       "filters_advanced": {
@@ -110,6 +137,14 @@
           "categories": "Only these categories / cuisines",
           "exclude_categories": "Excluded categories",
           "max_calories": "Max. calories per serving"
+        },
+        "data_description": {
+          "include_keywords": "Comma-separated terms where at least one must appear in the recipe.",
+          "exclude_keywords": "Comma-separated terms that exclude matching recipes (title, tags, category).",
+          "exclude_ingredients": "Comma-separated ingredients to filter out (e.g., allergies).",
+          "categories": "Only include recipes from these categories or cuisines.",
+          "exclude_categories": "Exclude recipes belonging to these categories or cuisines.",
+          "max_calories": "Maximum calories per serving (leave empty for no limit)."
         }
       },
       "providers": {
@@ -119,6 +154,11 @@
           "primary_provider": "Primary source",
           "fallback_providers": "Fallback sources",
           "spoonacular_api_key": "Spoonacular API key"
+        },
+        "data_description": {
+          "primary_provider": "Preferred recipe provider queried first.",
+          "fallback_providers": "Secondary providers tried when the primary source returns no match.",
+          "spoonacular_api_key": "Optional API key required only when using the Spoonacular provider."
         }
       },
       "add_sensor": {
@@ -126,6 +166,9 @@
         "description": "Enter a keyword to get suggestions from Chefkoch, or leave empty to enter manually.",
         "data": {
           "search_query": "Keyword (e.g., 'Pasta')"
+        },
+        "data_description": {
+          "search_query": "Keyword to search for recipe ideas (e.g., Pasta)."
         }
       },
       "add_sensor_suggestions": {
@@ -133,6 +176,9 @@
         "description": "Select one of the suggestions found on Chefkoch.",
         "data": {
           "suggestion": "Suggestions"
+        },
+        "data_description": {
+          "suggestion": "Pick one of the live search suggestions from the recipe API."
         }
       },
       "add_sensor_form": {
@@ -145,6 +191,14 @@
           "provider": "Recipe source",
           "meal_type": "Meal type",
           "configure_filters": "Configure detailed filters"
+        },
+        "data_description": {
+          "name": "Display name for the new custom recipe sensor.",
+          "type": "Kind of recipe selection (daily, search, weather/seasonal, etc.).",
+          "search_query": "Search keyword used to query matching recipes.",
+          "provider": "Override the recipe provider for this sensor.",
+          "meal_type": "Override the default meal type for this sensor.",
+          "configure_filters": "Open detailed filter options right after creating the sensor."
         }
       },
       "edit_sensor_form": {
@@ -156,6 +210,13 @@
           "provider": "Recipe source",
           "meal_type": "Meal type",
           "configure_filters": "Configure detailed filters"
+        },
+        "data_description": {
+          "name": "Updated display name for the selected sensor.",
+          "search_query": "Updated search term for this sensor.",
+          "provider": "Override the recipe provider for this sensor.",
+          "meal_type": "Override the meal type filter for this sensor.",
+          "configure_filters": "Proceed to detailed per-sensor filters after saving."
         }
       },
       "sensor_filters": {
@@ -173,18 +234,37 @@
           "categories": "Only these categories / cuisines",
           "exclude_categories": "Excluded categories",
           "max_calories": "Max. calories per serving"
+        },
+        "data_description": {
+          "diets": "Only return recipes matching all selected diets for this sensor.",
+          "max_total_minutes": "Maximum total preparation and cooking time in minutes.",
+          "min_rating": "Minimum average user rating (1–5 stars).",
+          "max_difficulty": "Highest allowed difficulty level for this sensor.",
+          "sort": "Sorting order for matching recipes.",
+          "include_keywords": "Comma-separated keywords where at least one must match.",
+          "exclude_keywords": "Comma-separated keywords that exclude matching recipes.",
+          "exclude_ingredients": "Comma-separated ingredients to exclude for this sensor.",
+          "categories": "Only include recipes from these categories or cuisines.",
+          "exclude_categories": "Exclude recipes from these categories or cuisines.",
+          "max_calories": "Maximum calories per serving for this sensor."
         }
       },
       "edit_sensor": {
         "title": "Select Sensor to Edit",
         "data": {
           "sensor_id": "Sensor"
+        },
+        "data_description": {
+          "sensor_id": "Choose which custom recipe sensor to edit."
         }
       },
       "remove_sensor": {
         "title": "Remove Sensors",
         "data": {
           "sensors_to_remove": "Select sensors to remove"
+        },
+        "data_description": {
+          "sensors_to_remove": "Select one or more custom recipe sensors to delete."
         }
       },
       "configure_weather": {
@@ -194,6 +274,11 @@
           "weather_seasonal_mode": "Seasonal Theme Mode",
           "include_holiday_specials": "Include holiday specials (Halloween, Christmas, Easter)",
           "weather_entity": "Weather Entity (optional)"
+        },
+        "data_description": {
+          "weather_seasonal_mode": "Select automatic weather/season detection or force a specific season.",
+          "include_holiday_specials": "Include holiday-themed recipes during Halloween, Christmas, or Easter windows.",
+          "weather_entity": "Optional Home Assistant weather entity used for temperature-based suggestions."
         }
       }
     },
