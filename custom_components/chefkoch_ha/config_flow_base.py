@@ -8,7 +8,6 @@ and modern BaseOptionsFlow with collapsible sections & categorized menus.
 
 from __future__ import annotations
 
-import contextlib
 import logging
 from collections.abc import Callable
 from pathlib import Path
@@ -366,9 +365,11 @@ class BaseOptionsFlow(OptionsSchemaMixin, ProgressFlowMixin, _OPTIONS_FLOW_BASE)
 
     @property
     def _entry(self) -> Any:
-        with contextlib.suppress(AttributeError, ValueError):
+        try:
             if self.config_entry is not None:
                 return self.config_entry
+        except (AttributeError, ValueError) as exc:
+            _LOGGER.debug("Config entry not yet attached on OptionsFlow: %s", exc)
         return getattr(self, "_legacy_config_entry", None)
 
     def get_option(self, key: str, default: Any = None) -> Any:
